@@ -1,0 +1,12 @@
+{% extends "base.html.twig" %}
+
+{% block body %}
+    <article class="content-wrapper">
+        <header>
+            <h1>{{ title }}</h1>
+        </header>
+        <div class="page-content">
+            {{ content|raw }}
+        </div>
+    </article>
+{% endblock %}

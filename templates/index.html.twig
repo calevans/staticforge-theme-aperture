@@ -1,0 +1,26 @@
+{% extends "base.html.twig" %}
+
+{% block body %}
+    <div class="gallery-grid">
+        {% for file in files %}
+            {% if file.metadata.image %}
+                <article class="gallery-item">
+                    <a href="{{ file.url }}">
+                        <img src="{{ site_base_url }}{{ file.metadata.image }}" alt="{{ file.title }}" loading="lazy">
+                        <div class="item-overlay">
+                            <h2 class="item-title">{{ file.title }}</h2>
+                        </div>
+                    </a>
+                </article>
+            {% endif %}
+        {% endfor %}
+    </div>
+
+    <!-- Fallback if no specific files variable but valid content exists (standard page usage) -->
+    {% if not files and content %}
+        <div class="content-wrapper">
+             {{ content|raw }}
+        </div>
+    {% endif %}
+
+{% endblock %}

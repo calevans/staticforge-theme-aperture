@@ -1,0 +1,26 @@
+{% extends "base.html.twig" %}
+
+{% block body %}
+    <div class="category-header content-wrapper" style="padding-bottom: 0;">
+        <h1>{{ category }}</h1>
+        <p>{{ description }}</p>
+    </div>
+
+    <!-- Debug: category_files: {{ category_files|length }}, files: {{ files|length }} -->
+
+    <div class="gallery-grid" style="margin-top: 20px;">
+        {% set gallery_items = category_files ?? files %}
+        {% for file in gallery_items %}
+            {% if file.metadata.image %}
+                <article class="gallery-item">
+                    <a href="{{ file.url }}">
+                        <img src="{{ site_base_url }}{{ file.metadata.image }}" alt="{{ file.title }}" loading="lazy">
+                        <div class="item-overlay">
+                            <h2 class="item-title">{{ file.title }}</h2>
+                        </div>
+                    </a>
+                </article>
+            {% endif %}
+        {% endfor %}
+    </div>
+{% endblock %}

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} | {{ site_name }}</title>
+    <meta name="description" content="{{ description }}">
+    <link rel="stylesheet" href="{{ site_base_url }}assets/css/main.css?{{ cache_buster }}">
+    {{ styles|raw }}
+    {{ head_scripts|raw }}
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Fixed Sidebar Navigation -->
+        {% include 'partials/sidebar.html.twig' %}
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            {% block body %}
+                {{ content|raw }}
+            {% endblock %}
+
+            {% include 'partials/footer.html.twig' %}
+        </main>
+    </div>
+
+    {{ scripts|raw }}
+    <script src="{{ site_base_url }}assets/js/main.js?{{ cache_buster }}"></script>
+</body>
+</html>
